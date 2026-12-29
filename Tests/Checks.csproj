@@ -1,0 +1,28 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>5</LangVersion>
+    <CodePage>65001</CodePage>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <Optimize Condition=" '$(Configuration)' == 'Release' ">true</Optimize>
+    <DebugType Condition=" '$(Configuration)' == 'Debug' ">full</DebugType>
+    <ProjectGuid>{22122D7D-C6A1-5B56-AF07-7D0467981B15}</ProjectGuid>
+    <RootNamespace>Tests</RootNamespace>
+    <AssemblyName>Checks</AssemblyName>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xml" />
+    <ProjectReference Include="..\Fractals\Fractals.Core.csproj">
+      <Project>{228DDB79-137A-5CE6-B492-4A0A2266144A}</Project>
+      <Name>Fractals.Core</Name>
+    </ProjectReference>
+    <Compile Include="Tests.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

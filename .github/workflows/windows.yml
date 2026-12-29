@@ -1,0 +1,42 @@
+name: Сборка и проверка фракталов
+on:
+  push:
+    branches: [main]
+    paths: ['**.cs', '**.csproj', '**.sln', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: microsoft/setup-msbuild@v2
+      - name: Сборка .NET Framework 4.8
+        run: msbuild Fractals.sln /p:Configuration=Release /p:Platform="Any CPU" /m /v:minimal
+      - name: Проверка всех лабораторных работ
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory artifacts/Program, artifacts/Examples | Out-Null
+          Copy-Item Desktop/bin/Release/Fractals.exe, Desktop/bin/Release/Fractals.Core.dll, Tests/bin/Release/Checks.exe artifacts/Program/
+          ./artifacts/Program/Checks.exe --all artifacts/Examples
+          if ($LASTEXITCODE -ne 0) { throw 'Checks failed' }
+          Get-Content -Encoding UTF8 artifacts/Examples/checks.txt
+      - name: Окно WinForms, выбор формулы и отмена
+        shell: pwsh
+        run: |
+          $p = Start-Process ./artifacts/Program/Fractals.exe -ArgumentList '--check-window','artifacts/Examples' -PassThru
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); throw 'Timeout' }
+          if (Test-Path artifacts/Examples/window-error.txt) { Get-Content artifacts/Examples/window-error.txt }
+          if ($p.ExitCode -ne 0 -or !(Test-Path artifacts/Examples/window.txt)) { throw 'UI check failed' }
+          Get-Content artifacts/Examples/window.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Fractals-Windows
+          path: artifacts
+          if-no-files-found: warn
+          retention-days: 30

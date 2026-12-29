@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fractals", "Desktop\Fractals.csproj", "{984AFCF3-8936-5153-8EE8-F65EE7E09EB6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fractals.Core", "Fractals\Fractals.Core.csproj", "{228DDB79-137A-5CE6-B492-4A0A2266144A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Checks", "Tests\Checks.csproj", "{22122D7D-C6A1-5B56-AF07-7D0467981B15}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{984AFCF3-8936-5153-8EE8-F65EE7E09EB6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{984AFCF3-8936-5153-8EE8-F65EE7E09EB6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{984AFCF3-8936-5153-8EE8-F65EE7E09EB6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{984AFCF3-8936-5153-8EE8-F65EE7E09EB6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{228DDB79-137A-5CE6-B492-4A0A2266144A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{228DDB79-137A-5CE6-B492-4A0A2266144A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{228DDB79-137A-5CE6-B492-4A0A2266144A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{228DDB79-137A-5CE6-B492-4A0A2266144A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22122D7D-C6A1-5B56-AF07-7D0467981B15}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22122D7D-C6A1-5B56-AF07-7D0467981B15}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22122D7D-C6A1-5B56-AF07-7D0467981B15}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22122D7D-C6A1-5B56-AF07-7D0467981B15}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
